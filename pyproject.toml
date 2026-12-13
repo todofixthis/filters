@@ -222,3 +222,6 @@ system-certs = true
 # todofixthis/cookiecutter-py). Exempt one package with
 # `exclude-newer-package = { <package> = false }`.
 exclude-newer = "3 days"
+# todofixthis releases skip the wait (ADR 030 in todofixthis/cookiecutter-py),
+# so these exemptions stay once a release is 3 days old.
+exclude-newer-package = { phx-class-registry = false, phx-filters-django = false, phx-filters-iso = false }
