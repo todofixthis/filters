@@ -45,9 +45,15 @@ the next ``uv sync`` doesn't reinstall the beta::
    * ``phx-class-registry>=6,<7``, where Filters v3 requires ``>=5,<6``
 
    If anything else in your project caps either package below these versions,
-   your resolver reports a conflict on that package and won't install
-   Filters v4. Upgrade or loosen that package first, or stay on Filters v3
-   until a release of it lifts the cap. If your own code uses
+   Filters v4 conflicts with it. ``uv add`` reports the conflict and installs
+   nothing. pip does the same only when the package that sets the cap is named
+   in the same command, for example through ``-r requirements.txt``.
+   Otherwise pip installs Filters v4, prints ``ERROR: pip's dependency
+   resolver does not currently take into account all the packages that are
+   installed``, and leaves the other package broken, so run ``pip check``
+   afterwards. Upgrade or loosen that
+   package first, or stay on Filters v3 until a release of it lifts the cap.
+   If your own code uses
    ``python-dateutil``, check its
    `changelog <https://github.com/dateutil/dateutil/releases>`_ for the 3.0
    and 4.0 changes too.
@@ -55,11 +61,23 @@ the next ``uv sync`` doesn't reinstall the beta::
    It also adds ``typing-extensions>=4.15.0``. If you vendor your dependencies
    or install from a private mirror, add it before you upgrade.
 
-The ``phx-filters[django]`` and ``phx-filters[iso]`` extras declare no upper
-bound on ``phx-filters``, so both install alongside v4 without a resolver
-conflict, and neither looks likely to trip the breaking changes below.
-Neither has been exercised against v4 in anger yet, though, so test in a
-throwaway environment before you rely on it.
+The ``phx-filters[django]`` and ``phx-filters[iso]`` extras install
+``phx-filters-django`` and ``phx-filters-iso``. The releases of those packages
+that are built and tested against Filters v4 are betas too, so the extras
+alone leave you on Django Filters 4.0.0 and ISO Filters 3.2.0, which predate
+v4. Name the betas as well::
+
+    pip install 'phx-filters[django,iso]==4.0.0b1' 'phx-filters-django==5.0.0b1' 'phx-filters-iso==4.0.0b1'
+
+``uv add`` takes the same arguments. To go back from these, downgrade all
+three packages, with either tool::
+
+    pip install 'phx-filters<4' 'phx-filters-django<5' 'phx-filters-iso<4'
+
+Each has breaking changes of its own, mostly in type checking. See
+`Upgrading to Django Filters v5 <https://github.com/todofixthis/filters-django/blob/main/docs/upgrading_to_v5.rst>`_
+and
+`Upgrading to ISO Filters v4 <https://github.com/todofixthis/filters-iso/blob/main/docs/upgrading_to_v4.rst>`_.
 
 At a Glance
 -----------
@@ -352,19 +370,18 @@ separate stubs package.
    checker learns nothing about the values in its output. With
    ``phx-filters-pydantic``, you declare each key as a field of a
    `pydantic <https://docs.pydantic.dev/>`_ model and attach its chain to the
-   field, so the checker knows the type of every field:
+   field, so the checker knows the type of every field, and reports a chain
+   whose output doesn't match its field's type:
 
    .. code-block:: python
-
-      from typing import Annotated
 
       import filters as f
       from filters_pydantic import FilterField
       from pydantic import BaseModel
 
       class Person(BaseModel):
-          id: Annotated[int, FilterField(f.Int)]
-          name: Annotated[str, FilterField(f.Unicode | f.Strip)]
+          id: int = FilterField(f.Int)
+          name: str = FilterField(f.Unicode | f.Strip)
 
       person = Person.model_validate({"id": "42", "name": " Phoenix "})
 
@@ -378,10 +395,10 @@ separate stubs package.
    keeps them by default. And a model raises pydantic's ``ValidationError``,
    which carries each filter's message but not its error code.
 
-   Its v1 is in alpha alongside the Filters v4 beta, so ask for the pre-release
+   Its v1 is in beta alongside Filters v4, so ask for the pre-release
    explicitly by pinning it::
 
-       pip install 'phx-filters-pydantic==1.0.0a1'
+       pip install 'phx-filters-pydantic==1.0.0b1'
 
 .. note::
 
