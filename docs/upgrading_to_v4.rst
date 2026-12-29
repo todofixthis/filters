@@ -365,7 +365,7 @@ separate stubs package.
 .. tip::
 
    To give each key a type of its own, try
-   `phx-filters-pydantic <https://phx-filters-pydantic.readthedocs.io/>`_. A
+   :doc:`phx-filters-pydantic <pydantic>`. A
    :py:class:`filters.FilterMapper` yields :py:obj:`~typing.Any`, so a type
    checker learns nothing about the values in its output. With
    ``phx-filters-pydantic``, you declare each key as a field of a

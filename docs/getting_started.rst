@@ -130,10 +130,10 @@ Where threads validate at the same time, do one of these:
   ``apply()`` until you have read every result you need. Where each call
   makes its own runner, hold it across the first read.
 
-`phx-filters-pydantic <https://phx-filters-pydantic.readthedocs.io/>`_ locks
-each ``FilterField`` on its own, which is a lock for each chain. Two fields
-built from the same filters, such as ``Text`` above, still need one of the two
-measures.
+:doc:`phx-filters-pydantic <pydantic>` locks each ``FilterField`` on its own,
+which is a lock for each chain. Two fields built from the same filter
+instances, such as the chain ``Text`` above, still need one of the two
+measures, or one of the fixes in :ref:`pydantic:Share a Chain Between Fields`.
 
 This is tracked in
 `issue #175 <https://github.com/todofixthis/filters/issues/175>`_.
