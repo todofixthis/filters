@@ -69,7 +69,7 @@ runs a filter chain as the validation for a field of a pydantic model.
 ``FilterField`` is a function, not a filter, so it is not in ``f.ext``.
 :doc:`pydantic` documents both.  To install this extension::
 
-   pip install phx-filters[pydantic]
+   pip install 'phx-filters[pydantic]>=4'
 
 ISO Filters
 -----------

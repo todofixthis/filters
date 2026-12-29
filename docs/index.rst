@@ -227,7 +227,7 @@ The following extensions are available:
   inside a chain. See :doc:`pydantic`.
   To install::
 
-      pip install phx-filters[pydantic]
+      pip install 'phx-filters[pydantic]>=4'
 
 .. tip::
    To install multiple ``pip install phx-filters[...]`` extras together,

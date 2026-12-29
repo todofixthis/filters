@@ -91,11 +91,11 @@ Pydantic Filters needs Filters v4. If your project uses Filters v3, read
 
 Install Filters with the ``pydantic`` extra::
 
-    pip install 'phx-filters[pydantic]'
+    pip install 'phx-filters[pydantic]>=4'
 
 The extra installs ``phx-filters-pydantic``, which installs pydantic. To
 combine the extra with the others, separate the names with commas, for
-example ``'phx-filters[django,pydantic]'``.
+example ``'phx-filters[django,pydantic]>=4'``.
 
 Run a Chain in a Model Field
 ----------------------------

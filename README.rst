@@ -218,7 +218,7 @@ The following extensions are available:
   `Pydantic Models <https://filters.readthedocs.io/en/latest/pydantic.html>`_.
   To install::
 
-      pip install phx-filters[pydantic]
+      pip install 'phx-filters[pydantic]>=4'
 
 .. tip::
    To install multiple ``pip install phx-filters[...]`` extras together,
