@@ -387,9 +387,9 @@ separate stubs package.
    keeps them by default. And a model raises pydantic's ``ValidationError``,
    which carries each filter's message but not its error code.
 
-   Install it with pip::
+   Install it as an extra to ``phx-filters``::
 
-       pip install phx-filters-pydantic
+       pip install 'phx-filters[pydantic]>=4'
 
 .. note::
 
