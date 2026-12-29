@@ -1,7 +1,7 @@
 Upgrading to Filters v4
 =======================
 
-`Filters v4 <https://github.com/todofixthis/filters/releases/tag/4.0.0b1>`_ makes
+`Filters v4 <https://github.com/todofixthis/filters/releases/tag/4.0.0>`_ makes
 every filter generic over its output type, so a type checker can follow a value
 all the way through a chain. That part is free — your own filters need no
 changes. But three changes can break code that worked in Filters v3, and one of
@@ -10,30 +10,40 @@ them fails silently. A few bug fixes also change results; see
 Filters for the first time, which can report errors in code you haven't
 touched; see :ref:`upgrade-v4-type-parameters`.
 
-.. note::
+Installing
+----------
+``pip install phx-filters`` and ``uv add phx-filters`` both keep an installed
+Filters v3, so name the new major version in the command::
 
-   This guide covers the v4 beta. The typing surface may still shift before
-   4.0.0 final.
+    pip install 'phx-filters>=4'
 
-Installing the beta
--------------------
-Pre-release versions aren't selected by default, so ask for this one
-explicitly by pinning it::
+pip changes only the current environment. If a requirements file pins
+Filters, change the pin there too, or the next ``pip install -r`` puts
+Filters v3 back.
 
-    pip install 'phx-filters==4.0.0b1'
+Or, with `uv <https://docs.astral.sh/uv/>`_, which records the new requirement
+in ``pyproject.toml`` and ``uv.lock``::
 
-Or, with `uv <https://docs.astral.sh/uv/>`_::
+    uv add 'phx-filters>=4'
 
-    uv add 'phx-filters==4.0.0b1'
+The ``phx-filters[django]`` and ``phx-filters[iso]`` extras install
+``phx-filters-django`` and ``phx-filters-iso``. If you use either extra, the
+commands above are not enough. Django Filters 4.0.0 and ISO Filters 3.2.0
+accept any later version of Filters, so pip and uv keep them, and neither
+release is tested against Filters v4. Django Filters v5 and ISO Filters v4
+are, and each requires Filters v4. Add each extension package that you use
+to the command, and leave out any that you don't::
 
-If the beta bites, going back is just as explicit::
+    pip install 'phx-filters>=4' 'phx-filters-django>=5' 'phx-filters-iso>=4'
 
-    pip install 'phx-filters<4'
+``uv add`` takes the same arguments. If a requirements file pins an extension
+package, change that pin too.
 
-Or, with uv, which records the change in ``pyproject.toml`` and ``uv.lock`` so
-the next ``uv sync`` doesn't reinstall the beta::
-
-    uv add 'phx-filters<4'
+Each extension package has breaking changes of its own, mostly in type
+checking. See
+`Upgrading to Django Filters v5 <https://github.com/todofixthis/filters-django/blob/main/docs/upgrading_to_v5.rst>`_
+and
+`Upgrading to ISO Filters v4 <https://github.com/todofixthis/filters-iso/blob/main/docs/upgrading_to_v4.rst>`_.
 
 .. warning::
 
@@ -60,24 +70,6 @@ the next ``uv sync`` doesn't reinstall the beta::
 
    It also adds ``typing-extensions>=4.15.0``. If you vendor your dependencies
    or install from a private mirror, add it before you upgrade.
-
-The ``phx-filters[django]`` and ``phx-filters[iso]`` extras install
-``phx-filters-django`` and ``phx-filters-iso``. The releases of those packages
-that are built and tested against Filters v4 are betas too, so the extras
-alone leave you on Django Filters 4.0.0 and ISO Filters 3.2.0, which predate
-v4. Name the betas as well::
-
-    pip install 'phx-filters[django,iso]==4.0.0b1' 'phx-filters-django==5.0.0b1' 'phx-filters-iso==4.0.0b1'
-
-``uv add`` takes the same arguments. To go back from these, downgrade all
-three packages, with either tool::
-
-    pip install 'phx-filters<4' 'phx-filters-django<5' 'phx-filters-iso<4'
-
-Each has breaking changes of its own, mostly in type checking. See
-`Upgrading to Django Filters v5 <https://github.com/todofixthis/filters-django/blob/main/docs/upgrading_to_v5.rst>`_
-and
-`Upgrading to ISO Filters v4 <https://github.com/todofixthis/filters-iso/blob/main/docs/upgrading_to_v4.rst>`_.
 
 At a Glance
 -----------
@@ -395,10 +387,9 @@ separate stubs package.
    keeps them by default. And a model raises pydantic's ``ValidationError``,
    which carries each filter's message but not its error code.
 
-   Its v1 is in beta alongside Filters v4, so ask for the pre-release
-   explicitly by pinning it::
+   Install it with pip::
 
-       pip install 'phx-filters-pydantic==1.0.0b1'
+       pip install phx-filters-pydantic
 
 .. note::
 
