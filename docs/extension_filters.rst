@@ -21,7 +21,7 @@ Django Filters
 --------------
 Adds filters for Django-specific features.  To install this extension::
 
-   pip install filters[django]
+   pip install phx-filters[django]
 
 Model
 ^^^^^
@@ -61,12 +61,22 @@ valid predicates, but ``count`` and ``update`` are not).
 
 Refer to the `QuerySet API`_ for more information.
 
+Pydantic Filters
+----------------
+Adds ``PydanticModel``, which validates a value against a
+`pydantic <https://docs.pydantic.dev/>`_ model, and ``FilterField``, which
+runs a filter chain as the validation for a field of a pydantic model.
+``FilterField`` is a function, not a filter, so it is not in ``f.ext``.
+:doc:`pydantic` documents both.  To install this extension::
+
+   pip install phx-filters[pydantic]
+
 ISO Filters
 -----------
 Adds filters for interpreting standard codes and identifiers.  To install this
 extension::
 
-   pip install filters[iso]
+   pip install phx-filters[iso]
 
 Country
 ^^^^^^^

@@ -212,12 +212,13 @@ The following extensions are available:
 
       pip install phx-filters[iso]
 
-- `Pydantic Filters`_: Adds pydantic integration — validate a value against a
-  pydantic model from inside a Filters chain, or use a chain as a
-  `pydantic`_ field validator.
+- `Pydantic Filters`_: Runs a filter chain as the validation for a field of a
+  `pydantic`_ model, and validates a value against a pydantic model from
+  inside a chain. See
+  `Pydantic Models <https://filters.readthedocs.io/en/latest/pydantic.html>`_.
   To install::
 
-      pip install phx-filters-pydantic
+      pip install phx-filters[pydantic]
 
 .. tip::
    To install multiple ``pip install phx-filters[...]`` extras together,

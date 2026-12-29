@@ -46,6 +46,7 @@ filters = "filters.pytest"
 [project.optional-dependencies]
 django = ["phx-filters-django"]
 iso = ["phx-filters-iso"]
+pydantic = ["phx-filters-pydantic"]
 
 [project.urls]
 Repository = "https://github.com/todofixthis/filters"
@@ -224,4 +225,4 @@ system-certs = true
 exclude-newer = "3 days"
 # todofixthis releases skip the wait (ADR 030 in todofixthis/cookiecutter-py),
 # so these exemptions stay once a release is 3 days old.
-exclude-newer-package = { phx-class-registry = false, phx-filters-django = false, phx-filters-iso = false }
+exclude-newer-package = { phx-class-registry = false, phx-filters-django = false, phx-filters-iso = false, phx-filters-pydantic = false }
